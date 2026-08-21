@@ -19,13 +19,10 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-	modImplementation "com.terraformersmc:modmenu:${project.modmenu_version}"
-
-	modApi("me.shedaniel.cloth:cloth-config-fabric:${project.cloth_version}") {
-		exclude(group: "net.fabricmc.fabric-api")
-	}
-
-	include "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_version}"
+	// Minecraft 26.2 uses unobfuscated game jars and Loom 1.17's standard
+	// implementation configuration instead of the legacy modImplementation.
+	implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
+	implementation "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_version}"
 }
 
 processResources {
